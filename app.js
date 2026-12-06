@@ -222,8 +222,8 @@ const median = (z0, z1) => {
 };
 median(170, 410); median(530, 640);
 // water court at gateway
-boxAt(127, 0, 66, 173, 1.2, 146, M.sand, false); boxAt(130, 0, 69, 170, 1.5, 143, M.water, false);
-const jets = []; for (let i = 0; i < 14; i++) for (let j = 0; j < 3; j++) jets.push({ x: 134 + i * 2.6, y: 4, z: 85 + j * 20, sy: 0.7 + ((i + j) % 3) * 0.35 });
+boxAt(127, 0, 66, 173, 0.5, 146, M.sand, false); boxAt(127, 0, 66, 136, 1.4, 146, M.sand, false); boxAt(164, 0, 66, 173, 1.4, 146, M.sand, false); boxAt(128.5, 0, 67.5, 134.5, 1.6, 144.5, M.water, false); boxAt(165.5, 0, 67.5, 171.5, 1.6, 144.5, M.water, false);
+const jets = []; for (let i = 0; i < 13; i++) [131.5, 168.5].forEach((x, j) => jets.push({ x, y: 4, z: 71 + i * 6, sy: 0.7 + ((i + j) % 3) * 0.3 }));
 const jetMat = new THREE.MeshStandardMaterial({ color: 0x9fe8ff, emissive: 0x8fdcff, emissiveIntensity: 2.5, transparent: true, opacity: 0.75 });
 const jetsIM = addInst(new THREE.CylinderGeometry(0.25, 0.5, 8, 6), jetMat, jets);
 
