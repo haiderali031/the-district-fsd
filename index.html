@@ -4,24 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The District FSD</title>
-<meta property="og:title" content="The District FSD"><meta property="og:description" content="Concept masterplan on Satiana Road, Faisalabad: interactive 3D model, films and renders."><meta property="og:image" content="img/thumb.jpg">
+<meta name="description" content="The District FSD: concept masterplan on Satiana Road, Faisalabad, by Haider Ali Khan, EPI Consultants."><meta property="og:title" content="The District FSD"><meta property="og:description" content="Concept masterplan on Satiana Road, Faisalabad: interactive 3D model, films and renders. By Haider Ali Khan, EPI Consultants."><meta property="og:image" content="img/thumb.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: a night-time sales gallery, calm and confident, gold on dusk.
-   IDEA: a developer's marketing suite: a live model you walk, a film, a wall of renders.
-   PICTURE: the 3D district itself fills the first screen.
-   COLOUR and TYPE: dusk plum-black, warm stone, one gold accent; Cinzel from the client board, Inter for text.
-   LAYOUT: full-bleed model, glass panel docked bottom-left, film and renders below. */
-:root{color-scheme:dark;--bg:#120d14;--panel:rgba(20,14,22,.78);--ink:#f4ece0;--mute:#c9b9a6;--gold:#e2b65c;--line:rgba(226,182,92,.35)}
+/* VOICE: a consultant's night-time presentation suite: calm, confident, gold on dusk.
+   IDEA: a developer's sales gallery you walk through: hero render, plan, section, model, film.
+   PICTURE: every section carries one drawing or render that tells its point at a glance.
+   COLOUR and TYPE: dusk plum-black, warm stone, gold accent, terracotta and spine green for zones; Cinzel + Inter.
+   LAYOUT: full-bleed bands, sticky nav, big numbers, short captions, drawings to scale. */
+:root{color-scheme:dark;--bg:#120d14;--bg2:#1a131d;--panel:rgba(20,14,22,.8);--ink:#f4ece0;--mute:#c9b9a6;--gold:#e2b65c;--gold2:#f3d79a;--terra:#b4583a;--green:#6f9a4c;--violet:#8a6bd1;--blue:#4b8fd6;--line:rgba(226,182,92,.3)}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
-a{color:var(--gold)}
-button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--gold)}button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.band{padding:clamp(56px,8vw,112px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+.kick{font:600 13px Inter,sans-serif;color:var(--gold);margin-bottom:10px}
+.band h2{font-size:clamp(30px,4vw,52px);color:var(--gold2);margin-bottom:12px}
+.lede{color:var(--mute);max-width:62ch;margin:0 0 32px;font-size:clamp(16px,1.4vw,18px)}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -30,68 +34,205 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 #home{position:relative;min-height:100svh;display:grid;align-content:space-between;overflow:hidden;background:#0d0910}
 #home .bg{position:absolute;inset:0;background:url(img/r1-aerial.jpg) center/cover;animation:kb 26s ease-out both}
 @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
-#home::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,16,.6) 0%,rgba(13,9,16,0) 24%,rgba(13,9,16,.3) 46%,rgba(13,9,16,.95) 100%)}
+#home::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,16,.65) 0%,rgba(13,9,16,0) 24%,rgba(13,9,16,.3) 46%,rgba(13,9,16,.96) 100%)}
 .hbar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(4vw,16px)}
-.hbar span{font-size:14px;color:#efe4d4}
-.hero{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(32px,6vh,72px);max-width:1240px}
-.hero h1{font-size:clamp(46px,8.4vw,112px);color:#f6dea4;text-shadow:0 4px 30px rgba(0,0,0,.45)}
-.tag{display:flex;align-items:center;gap:14px;margin:16px 0 12px;font:500 clamp(15px,1.7vw,20px) Cinzel,Georgia,serif;color:#f3d79a}
+.firm{display:flex;align-items:center;gap:10px;font-size:14px;color:#efe4d4}.firm b{font:600 15px Cinzel,serif;color:var(--gold2)}
+.firm i{width:1px;height:18px;background:rgba(243,215,154,.5)}
+.hero{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(28px,5vh,64px);max-width:1280px}
+.hero h1{font-size:clamp(46px,8.4vw,116px);color:#f6dea4;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.tag{display:flex;align-items:center;gap:14px;margin:16px 0 12px;font:500 clamp(15px,1.7vw,20px) Cinzel,Georgia,serif;color:var(--gold2)}
 .tag:before{content:'';width:56px;height:1px;background:var(--gold)}
-.hero p{margin:0;max-width:60ch;font-size:clamp(16px,1.5vw,19px);color:#efe4d4}
+.hero p{margin:0;max-width:58ch;font-size:clamp(16px,1.5vw,19px);color:#efe4d4}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px}
 .cta a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid rgba(243,215,154,.6);color:#fff;background:rgba(20,14,22,.45);backdrop-filter:blur(6px)}
 .cta a.go{background:var(--gold);color:#1b1208;border-color:var(--gold)}
-.facts{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:18px;border-top:1px solid rgba(226,182,92,.35)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 30px;padding-top:18px;border-top:1px solid rgba(226,182,92,.35)}
 .facts b{display:block;font:600 clamp(20px,2.2vw,28px) Cinzel,Georgia,serif;color:#f6dea4}.facts span{font-size:13px;color:#d8cbb8}
-@media(max-width:700px) and (orientation:portrait){#home .bg{background-image:url(img/r3-canopy.jpg)}.hbar .nav{display:none}}
+.credit{margin-top:16px;font-size:13px;color:#d8cbb8}.credit b{color:var(--gold2);font-weight:600}
+@media(max-width:700px) and (orientation:portrait){#home .bg{background-image:url(img/r3-canopy.jpg)}.firm span{display:none}}
 </style>
 <header id="home">
   <div class="bg" role="img" aria-label="Aerial render of The District FSD at dusk"></div>
-  <div class="hbar"><span>Satiana Road · Faisalabad</span><nav class="nav" aria-label="Sections"><a href="#explore">3D model</a><a href="#film">Film</a><a href="#renders">Renders</a><a href="#numbers">Numbers</a></nav></div>
+  <div class="hbar"><div class="firm"><b>EPI Consultants</b><i></i><span>Masterplan concept</span></div><div class="firm"><span>Satiana Road · Faisalabad</span></div></div>
   <div class="hero">
     <h1>The District FSD</h1>
     <div class="tag">Live · Work · Shop · Play</div>
-    <p>A new commercial destination on Main Satiana Road: twin gateway towers, a shaded green spine, a clock-tower square for gigs and festivals, and a rooftop sports deck.</p>
-    <div class="cta"><a class="go" href="#explore">Enter the 3D model</a><a href="#film">Watch the film</a><a href="#renders">See the renders</a></div>
-    <div class="facts"><div><b>≈900 marla</b><span>300 × 819 ft site</span></div><div><b>474,000 sq ft</b><span>shops, food, leisure</span></div><div><b>120 ft</b><span>green spine</span></div><div><b>≈2,000</b><span>in the square on event nights</span></div></div>
+    <p>A 900-marla evening destination on Main Satiana Road: twin gateway towers, a shaded green spine, a clock-tower square and a rooftop sports deck.</p>
+    <div class="cta"><a class="go" href="#explore">Walk the 3D model</a><a href="#film">Watch the film</a><a href="#site">Read the plan</a></div>
+    <div class="facts"><div><b>≈900 marla</b><span>300 × 819 ft site</span></div><div><b>474,000 sq ft</b><span>shops, food, leisure</span></div><div><b>120 ft</b><span>green spine</span></div><div><b>30+ towns</b><span>within easy reach</span></div></div>
+    <div class="credit">Prepared by <b>Haider Ali Khan</b> · EPI Consultants</div>
   </div>
 </header>
+
+<style>
+#nav{position:sticky;top:0;z-index:20;background:rgba(18,13,20,.9);backdrop-filter:blur(10px);border-bottom:1px solid rgba(226,182,92,.18)}
+#nav .in{display:flex;align-items:center;gap:18px;padding:0 max(4vw,16px);height:56px}
+#nav .b{font:600 16px Cinzel,serif;color:var(--gold2);white-space:nowrap;text-decoration:none}
+#nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+#nav .links a{flex:none;padding:8px 12px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14px}
+#nav .links a.on{color:#1b1208;background:var(--gold2)}
+#bar{height:2px;background:var(--gold);width:0}
+@media(max-width:700px){#nav .b{display:none}#nav .links{margin-left:0}}
+</style>
+<nav id="nav" aria-label="Sections"><div class="in"><a class="b" href="#home">The District FSD</a><div class="links" id="links">
+  <a href="#site">Site</a><a href="#moves">Concept</a><a href="#section">Section</a><a href="#explore">3D model</a><a href="#programme">Programme</a><a href="#events">Events</a><a href="#film">Film</a><a href="#renders">Renders</a><a href="#delivery">Delivery</a>
+</div></div><div id="bar"></div></nav>
+
+<style>
+.site{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(20px,4vw,56px);align-items:center}
+.stats{display:grid;gap:14px}
+.stat{border-left:2px solid var(--gold);padding:4px 0 4px 16px}
+.stat b{display:block;font:600 clamp(28px,3.2vw,44px) Cinzel,serif;color:var(--gold2);line-height:1.1}.stat span{color:var(--mute);font-size:14px}
+.plan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(12px,2vw,24px)}
+.plan svg{width:100%;height:auto;display:block}
+.plan svg text{font-family:Inter,sans-serif}
+.zone{transition:opacity .3s}.plan.f .zone{opacity:.25}.plan.f .zone.on{opacity:1}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.keys button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;font-size:14px;display:inline-flex;align-items:center;gap:8px}
+.keys button i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.keys button[aria-pressed=true]{background:rgba(226,182,92,.16);border-color:var(--gold)}
+@media(max-width:860px){.site{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="site"><div class="wrap">
+  <div class="kick rv">The site</div>
+  <h2 class="rv">One deep plot, one clear spine</h2>
+  <p class="lede rv">300 ft on Main Satiana Road, 819 ft deep, with a 50 ft slip road in front and a 30 ft road behind. Tap a zone to find it.</p>
+  <div class="site">
+    <div class="stats rv"><div class="stat"><b>300 ft</b><span>frontage on Satiana Road</span></div><div class="stat"><b>819 ft</b><span>depth to the back road</span></div><div class="stat"><b>≈900 marla</b><span>245,700 sq ft · 5.6 acres</span></div><div class="stat"><b>30+</b><span>residential towns around it</span></div></div>
+    <div class="plan rv" id="plan">
+      <svg viewBox="-70 -48 960 420" role="img" aria-label="Block plan of the site, Satiana Road on the left, depth running right">
+        <defs><pattern id="pv" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#3a3038"/><path d="M0 8L8 0" stroke="#4a3e46" stroke-width="1"/></pattern></defs>
+        <rect x="-62" y="-20" width="54" height="340" fill="#2a2630"/><text x="-35" y="150" fill="#c9b9a6" font-size="13" text-anchor="middle" transform="rotate(-90 -35 150)">MAIN SATIANA ROAD</text>
+        <g class="zone" data-z="road"><rect x="0" y="0" width="50" height="300" fill="#2f2b33"/><rect x="789" y="0" width="30" height="300" fill="#2f2b33"/><rect x="760" y="0" width="29" height="300" fill="#36303a"/>
+          <text x="25" y="150" fill="#c9b9a6" font-size="12" text-anchor="middle" transform="rotate(-90 25 150)">50 ft slip road</text><text x="804" y="150" fill="#c9b9a6" font-size="12" text-anchor="middle" transform="rotate(-90 804 150)">30 ft back road</text></g>
+        <g class="zone" data-z="spine"><rect x="50" y="90" width="600" height="120" fill="url(#pv)"/><rect x="170" y="127" width="240" height="46" rx="8" fill="#6f9a4c" opacity=".85"/><rect x="530" y="127" width="110" height="46" rx="8" fill="#6f9a4c" opacity=".85"/><rect x="66" y="127" width="80" height="46" rx="8" fill="#4b8fd6" opacity=".9"/>
+          <text x="290" y="155" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Green spine · 120 ft</text></g>
+        <g class="zone" data-z="gateway"><rect x="50" y="10" width="110" height="80" rx="4" fill="#e2b65c"/><rect x="50" y="210" width="110" height="80" rx="4" fill="#e2b65c"/><text x="105" y="55" fill="#1b1208" font-size="13" text-anchor="middle" font-weight="600">Gateway</text><text x="105" y="255" fill="#1b1208" font-size="13" text-anchor="middle" font-weight="600">Gateway</text></g>
+        <g class="zone" data-z="walk"><rect x="160" y="10" width="120" height="80" rx="4" fill="#b4583a"/><rect x="300" y="10" width="120" height="80" rx="4" fill="#b4583a"/><rect x="160" y="210" width="120" height="80" rx="4" fill="#b4583a"/><rect x="300" y="210" width="120" height="80" rx="4" fill="#b4583a"/><text x="290" y="55" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Textile Walk</text><text x="290" y="255" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Textile Walk</text></g>
+        <g class="zone" data-z="square"><rect x="420" y="0" width="100" height="300" fill="#f3d79a"/><circle cx="432" cy="150" r="8" fill="#1b1208"/><rect x="500" y="125" width="14" height="50" fill="#8a6bd1"/><text x="470" y="40" fill="#1b1208" font-size="13" text-anchor="middle" font-weight="600">Square</text></g>
+        <g class="zone" data-z="leisure"><rect x="520" y="10" width="130" height="80" rx="4" fill="#8a6bd1"/><rect x="520" y="210" width="130" height="80" rx="4" fill="#8a6bd1"/><text x="585" y="55" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Leisure</text><text x="585" y="255" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Food</text></g>
+        <g class="zone" data-z="anchor"><rect x="650" y="10" width="110" height="280" rx="4" fill="#4b8fd6"/><text x="705" y="146" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Anchor</text><text x="705" y="164" fill="#fff" font-size="11.5" text-anchor="middle">Sky Sports roof</text></g>
+        <g fill="#c9b9a6" font-size="12"><path d="M0 -26H819" stroke="#c9b9a6" stroke-width="1"/><path d="M0 -32V-20M819 -32V-20" stroke="#c9b9a6"/><text x="410" y="-32" text-anchor="middle">819 ft</text>
+          <path d="M835 0V300" stroke="#c9b9a6"/><path d="M829 0H841M829 300H841" stroke="#c9b9a6"/><text x="852" y="150" text-anchor="middle" transform="rotate(90 852 150)">300 ft</text></g>
+        <text x="0" y="350" fill="#c9b9a6" font-size="12">Drawn to scale from the concept masterplan</text>
+      </svg>
+      <div class="keys" id="keys">
+        <button data-z="gateway" aria-pressed="false"><i style="background:#e2b65c"></i>Gateway towers</button><button data-z="walk" aria-pressed="false"><i style="background:#b4583a"></i>Textile Walk</button><button data-z="spine" aria-pressed="false"><i style="background:#6f9a4c"></i>Green spine</button><button data-z="square" aria-pressed="false"><i style="background:#f3d79a"></i>Square</button><button data-z="leisure" aria-pressed="false"><i style="background:#8a6bd1"></i>Leisure and food</button><button data-z="anchor" aria-pressed="false"><i style="background:#4b8fd6"></i>Anchor</button><button data-z="road" aria-pressed="false"><i style="background:#3a3540"></i>Roads</button>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#moves{padding-inline:0}
+.mv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;max-width:1440px;margin:0 auto}
+.mv .fig{position:sticky;top:56px;height:calc(100svh - 56px);overflow:hidden}
+.mv .fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease,transform 6s ease;transform:scale(1.06)}
+.mv .fig img.on{opacity:1;transform:scale(1)}
+.mv .fig::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,13,20,0) 60%,rgba(18,13,20,.9))}
+.steps{padding:0 max(5vw,16px) 0 clamp(20px,3vw,48px)}
+.step{min-height:82svh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .5s}
+.step.on{opacity:1}
+.step .n{font:600 14px Inter;color:var(--gold)}
+.step h3{font-size:clamp(28px,3.4vw,46px);color:var(--gold2);margin:8px 0 12px}
+.step p{margin:0 0 18px;color:#e9dfd1;font-size:17px;max-width:38ch}
+.chips2{display:flex;flex-wrap:wrap;gap:8px}.chips2 span{padding:6px 12px;border-radius:999px;background:rgba(226,182,92,.14);color:var(--gold2);font-size:14px;white-space:nowrap}
+.step img{display:none}
+.mvhead{padding:0 max(5vw,16px);max-width:1240px;margin:0 auto 12px}
+@media(max-width:900px){.mv{grid-template-columns:minmax(0,1fr)}.mv .fig{display:none}.step{min-height:auto;opacity:1;padding:20px 0 34px}.step img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:16px}}
+</style>
+<section class="band" id="moves">
+  <div class="mvhead"><div class="kick rv">The concept</div><h2 class="rv">Five moves make the district</h2></div>
+  <div class="mv">
+    <div class="fig" aria-hidden="true"><img src="img/r2-towers.jpg" alt="" class="on"><img src="img/r4-textile-walk.jpg" alt=""><img src="img/r7-square.jpg" alt=""><img src="img/r8-sky-sports.jpg" alt=""><img src="img/r6-terraces.jpg" alt=""></div>
+    <div class="steps">
+      <div class="step on" data-i="0"><img src="img/r2-towers.jpg" alt="Gateway towers" loading="lazy"><div class="n">Move 1</div><h3>A gateway on the road</h3><p>Twin towers and a woven gold canopy announce the district to Satiana Road.</p><div class="chips2"><span>G+9 towers</span><span>Sky restaurants</span><span>Water court</span></div></div>
+      <div class="step" data-i="1"><img src="img/r4-textile-walk.jpg" alt="Textile Walk" loading="lazy"><div class="n">Move 2</div><h3>A shaded green spine</h3><p>Arcades, kiosks and shade sails along a 120 ft boulevard built for 45 °C evenings.</p><div class="chips2"><span>120 ft spine</span><span>46 ft green median</span><span>20 km/h shared lanes</span></div></div>
+      <div class="step" data-i="2"><img src="img/r7-square.jpg" alt="Ghanta Ghar Square" loading="lazy"><div class="n">Move 3</div><h3>A square for the city</h3><p>Faisalabad's clock-tower idea, reborn as a stage for gigs, Eid melas and cricket nights.</p><div class="chips2"><span>300 × 100 ft</span><span>≈2,000 standing</span><span>Closes to cars</span></div></div>
+      <div class="step" data-i="3"><img src="img/r8-sky-sports.jpg" alt="Sky Sports deck" loading="lazy"><div class="n">Move 4</div><h3>An anchor that pulls people through</h3><p>A hypermarket at the back, parking stacked above it, and sports on the roof.</p><div class="chips2"><span>Hypermarket</span><span>3 parking decks</span><span>Padel · futsal · nets</span></div></div>
+      <div class="step" data-i="4"><img src="img/r6-terraces.jpg" alt="Rooftop terraces" loading="lazy"><div class="n">Move 5</div><h3>Every roof at work</h3><p>Terraces, banquet halls, an open-air cinema and solar turn the roofs into a second ground.</p><div class="chips2"><span>≈100,000 sq ft of roof</span><span>Sky bridge</span><span>Solar canopies</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.sec{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(10px,2vw,24px);overflow-x:auto}
+.sec svg{width:100%;min-width:720px;height:auto;display:block}
+.sec svg text{font-family:Inter,sans-serif}
+.park{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px}
+.park div{border:1px solid var(--line);border-radius:12px;padding:14px 16px}.park b{display:block;font:600 clamp(22px,2.4vw,32px) Cinzel,serif;color:var(--gold2)}.park span{font-size:14px;color:var(--mute)}
+.park .t{background:rgba(226,182,92,.12);border-color:var(--gold)}
+@media(max-width:700px){.park{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="band" id="section" style="background:linear-gradient(#120d14,#160f18)"><div class="wrap">
+  <div class="kick rv">Long section, drawn to scale</div>
+  <h2 class="rv">Cars below, people on top</h2>
+  <p class="lede rv">Tall at the road, human-scale along the spine. Most cars dive into the basement at the gateway and never reach the spine.</p>
+  <div class="sec rv">
+    <svg viewBox="0 0 1000 320" role="img" aria-label="Long section from Satiana Road to the back road showing building heights, basement parking and anchor parking decks">
+      <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1d36"/><stop offset="1" stop-color="#6b3f4a"/></linearGradient><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9cc3f0"/></marker></defs>
+      <rect x="0" y="0" width="1000" height="240" fill="url(#sky)" opacity=".55"/>
+      <rect x="0" y="240" width="1000" height="80" fill="#1d1620"/>
+      <rect x="8" y="236" width="104" height="4" fill="#2f2b33"/>
+      <text x="60" y="226" fill="#c9b9a6" font-size="12" text-anchor="middle">Satiana Road</text>
+      <g fill="#ffd27a"><circle cx="30" cy="232" r="2.5"/><circle cx="62" cy="232" r="2.5"/><circle cx="92" cy="232" r="2.5"/></g>
+      <rect x="172" y="77" width="116" height="163" fill="#c78a4d"/><g fill="#ffd9a0" opacity=".8"><rect x="180" y="92" width="100" height="3"/><rect x="180" y="110" width="100" height="3"/><rect x="180" y="128" width="100" height="3"/><rect x="180" y="146" width="100" height="3"/><rect x="180" y="164" width="100" height="3"/><rect x="180" y="182" width="100" height="3"/></g>
+      <path d="M176 77h108" stroke="#f3d79a" stroke-width="3"/>
+      <text x="230" y="66" fill="#f3d79a" font-size="13" text-anchor="middle" font-weight="600">Gateway · G+9 · 134 ft</text>
+      <rect x="288" y="169" width="273" height="71" fill="#b4583a"/><g fill="#ffd9a0" opacity=".7"><rect x="296" y="184" width="257" height="3"/><rect x="296" y="200" width="257" height="3"/><rect x="296" y="216" width="257" height="3"/></g>
+      <g fill="#e2b65c" opacity=".9"><circle cx="320" cy="165" r="2"/><circle cx="360" cy="165" r="2"/><circle cx="400" cy="165" r="2"/><circle cx="440" cy="165" r="2"/><circle cx="480" cy="165" r="2"/><circle cx="520" cy="165" r="2"/></g>
+      <text x="424" y="156" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Textile Walk · G+3 · 62 ft · rooftop dining</text>
+      <rect x="570" y="120" width="12" height="120" fill="#e9d6b0"/><circle cx="576" cy="140" r="4" fill="#fff6dc"/><path d="M570 120l6-12 6 12z" fill="#e2b65c"/>
+      <text x="590" y="118" fill="#f3d79a" font-size="12" font-weight="600">Clock tower</text>
+      <g fill="#f4ece0"><circle cx="596" cy="234" r="2.2"/><circle cx="604" cy="234" r="2.2"/><circle cx="612" cy="234" r="2.2"/><circle cx="620" cy="234" r="2.2"/><circle cx="628" cy="234" r="2.2"/><circle cx="636" cy="234" r="2.2"/><circle cx="644" cy="234" r="2.2"/></g>
+      <rect x="651" y="204" width="14" height="36" fill="#8a6bd1"/>
+      <text x="620" y="214" fill="#fff" font-size="11.5" text-anchor="middle">Square</text>
+      <rect x="666" y="162" width="137" height="78" fill="#8a6bd1"/><text x="734" y="152" fill="#fff" font-size="13" text-anchor="middle" font-weight="600">Leisure · G+3</text>
+      <rect x="803" y="150" width="116" height="90" fill="#3f6fa8"/><g stroke="#9cc3f0" stroke-width="1.5" opacity=".9"><path d="M808 186h106M808 199h106M808 212h106"/></g>
+      <rect x="803" y="146" width="116" height="4" fill="#4b8fd6"/><g stroke="#c9b9a6"><path d="M812 146v-30M910 146v-30"/></g><g fill="#fff"><circle cx="812" cy="114" r="3"/><circle cx="910" cy="114" r="3"/></g>
+      <text x="861" y="102" fill="#9cc3f0" font-size="13" text-anchor="middle" font-weight="600">Anchor · Sky Sports roof</text>
+      <text x="861" y="232" fill="#fff" font-size="11.5" text-anchor="middle">Hypermarket</text><text x="861" y="181" fill="#fff" font-size="11.5" text-anchor="middle">Parking decks</text>
+      <rect x="919" y="236" width="31" height="4" fill="#2f2b33"/><text x="940" y="226" fill="#c9b9a6" font-size="11.5" text-anchor="middle">Back road</text>
+      <rect x="172" y="244" width="630" height="26" rx="3" fill="#2a3f5c" stroke="#4b8fd6" stroke-dasharray="4 3"/>
+      <g fill="#9cc3f0"><rect x="190" y="252" width="16" height="9" rx="2"/><rect x="214" y="252" width="16" height="9" rx="2"/><rect x="238" y="252" width="16" height="9" rx="2"/><rect x="262" y="252" width="16" height="9" rx="2"/><rect x="700" y="252" width="16" height="9" rx="2"/><rect x="724" y="252" width="16" height="9" rx="2"/><rect x="748" y="252" width="16" height="9" rx="2"/></g>
+      <text x="490" y="261" fill="#cfe3fa" font-size="12.5" text-anchor="middle" font-weight="600">Basement · about 550 cars, entered from the slip road</text>
+      <path d="M140 238 L170 254" stroke="#9cc3f0" stroke-width="2" marker-end="url(#ar)"/>
+      <text x="20" y="300" fill="#c9b9a6" font-size="12">Heights and depth to the same scale · ramp to the basement at the gateway</text>
+    </svg>
+  </div>
+  <div class="park rv"><div><b>550</b><span>basement spaces</span></div><div><b>285</b><span>anchor deck spaces</span></div><div><b>40</b><span>drop-off and accessible bays</span></div><div class="t"><b>≈880</b><span>cars, plus motorbike bays</span></div></div>
+</div></section>
 
 <style>
 #explore{position:relative;height:100svh;min-height:560px;background:#0d0910;overflow:hidden}
 #stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px max(3vw,16px);pointer-events:none;background:linear-gradient(rgba(13,9,16,.75),rgba(13,9,16,0))}
-.brand h2{font-size:clamp(22px,2.8vw,34px);color:#f3d79a}
+.brand h2{font-size:clamp(22px,2.8vw,34px);color:var(--gold2)}
 .brand p{margin:6px 0 0;color:var(--mute);font-size:14px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
-.nav a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:rgba(20,14,22,.55);min-height:40px;display:inline-flex;align-items:center}
 .dock{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:18px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:end;pointer-events:none}
 .card{pointer-events:auto;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
 .card .k{color:var(--gold);font-size:13px;font-weight:600}
 .card h2{font-size:clamp(22px,2.4vw,30px);margin:4px 0 8px}
 .card p{margin:0;color:#e9dfd1;font-size:15px}
 .figs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.figs span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(226,182,92,.14);color:#f3d79a;white-space:nowrap}
+.figs span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(226,182,92,.14);color:var(--gold2);white-space:nowrap}
 .ctl{pointer-events:auto;display:flex;flex-direction:column;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px)}
 .btn.primary{background:var(--gold);color:#1b1208;border-color:var(--gold);font-weight:600}
 .chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px;scrollbar-width:none}
 .chips button{flex:none;scroll-snap-align:start;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;white-space:nowrap}
-.chips button[aria-current=true]{background:#f3d79a;color:#1b1208;border-color:#f3d79a}
+.chips button[aria-current=true]{background:var(--gold2);color:#1b1208;border-color:var(--gold2)}
 .hint{font-size:13px;color:var(--mute)}
 #veil{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(13,9,16,.35),rgba(13,9,16,.75)),#0d0910 url(img/r1-aerial.jpg) center/cover;transition:opacity .6s;z-index:5}
-#veil div{text-align:center;color:#efe4d4;text-shadow:0 2px 12px rgba(0,0,0,.6)}#veil b{display:block;font:600 26px Cinzel,serif;color:#f3d79a;margin-bottom:8px}
+#veil div{text-align:center;color:#efe4d4;text-shadow:0 2px 12px rgba(0,0,0,.6)}#veil b{display:block;font:600 26px Cinzel,serif;color:var(--gold2);margin-bottom:8px}
 #flycap{position:absolute;left:max(3vw,16px);bottom:150px;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.7)}
-#flycap h3{font-size:clamp(26px,4vw,48px);color:#f3d79a}#flycap p{margin:8px 0 0;font-size:clamp(15px,1.6vw,20px)}
-@media(max-width:760px){#explore{height:84svh}.dock{grid-template-columns:minmax(0,1fr);bottom:12px}.card{padding:12px 14px}.card h2{font-size:20px;margin:2px 0 4px}.card p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.figs{display:none}.nav{display:none}.hint{display:none}#flycap{bottom:230px}}
+#flycap h3{font-size:clamp(26px,4vw,48px);color:var(--gold2)}#flycap p{margin:8px 0 0;font-size:clamp(15px,1.6vw,20px)}
+@media(max-width:760px){#explore{height:84svh}.dock{grid-template-columns:minmax(0,1fr);bottom:12px}.card{padding:12px 14px}.card h2{font-size:20px;margin:2px 0 4px}.card p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.figs{display:none}.hint{display:none}.brand p{display:none}#flycap{bottom:230px}}
 </style>
 <section id="explore" aria-label="Interactive 3D model">
   <div id="stage"></div>
-  <div class="top">
-    <div class="brand"><h2>The 3D model</h2><p>Drawn to the plan's true dimensions · drag to look around</p></div>
-    <nav class="nav" aria-label="Sections"><a href="#home">Home</a><a href="#film">Film</a><a href="#renders">Renders</a></nav>
-  </div>
+  <div class="top"><div class="brand"><h2>Walk the district</h2><p>3D model drawn to the plan's true dimensions</p></div></div>
   <div id="flycap"><h3></h3><p></p></div>
   <div class="dock">
     <article class="card" aria-live="polite"><div class="k" id="c-k">Stop 1 of 7</div><h2 id="c-t">Arrival from Satiana Road</h2><p id="c-d"></p><div class="figs" id="c-f"></div></article>
@@ -110,94 +251,174 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 </section>
 
 <style>
-#film h2,#renders h2,#numbers h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:10px}
-.lede{color:var(--mute);max-width:68ch;margin:0 0 22px}
-h3.sub{font-size:clamp(22px,2.4vw,30px);margin:40px 0 8px}
-video{width:100%;max-width:1240px;display:block;border-radius:14px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.prog{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.big b{display:block;font:600 clamp(44px,6vw,84px) Cinzel,serif;color:var(--gold2);line-height:1}.big span{color:var(--mute)}
+.big .sub{display:flex;gap:28px;margin-top:22px}.big .sub b{font-size:clamp(24px,2.6vw,34px)}
+.bars{display:grid;gap:16px}
+.br .h{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}.br .h b{font-weight:600}.br .h span{color:var(--gold2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.br .t{height:14px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden}.br .t i{display:block;height:100%;border-radius:999px;width:0;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.br small{display:block;color:var(--mute);font-size:13.5px;margin-top:5px}
+.roofs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:34px}
+.roofs div{border-radius:12px;padding:14px;background:var(--bg2);border:1px solid var(--line)}
+.roofs svg{width:28px;height:28px;stroke:var(--gold);fill:none;stroke-width:1.6}
+.roofs b{display:block;margin-top:6px;font-size:15px}.roofs span{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.prog{grid-template-columns:minmax(0,1fr)}.roofs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<section class="band" id="film">
-  <h2>The film</h2>
-  <p class="lede">Forty seconds from Satiana Road through the gateway, along Textile Walk, into the square on a gig night and up to the rooftop sports deck.</p>
-  <video controls playsinline preload="metadata" poster="img/poster.jpg" src="film.mp4"></video>
-  <h3 class="sub">3D massing flythrough</h3>
-  <p class="lede">The same route through the 3D model, drawn to the plan's true dimensions: 300 ft frontage, 819 ft depth, real heights.</p>
-  <video controls playsinline preload="none" poster="img/massing-poster.jpg" src="massing.mp4"></video>
-</section>
-
-<style>
-.gal{position:relative;max-width:1240px}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px}
-.track figure{flex:none;scroll-snap-align:start;margin:0}
-.track img{height:clamp(200px,34vw,460px);width:auto;max-width:86vw;aspect-ratio:1376/768;object-fit:cover;border-radius:12px;display:block;background:#1d151f}
-.track figcaption{font-size:14px;color:var(--mute);margin-top:8px}
-.gnav{display:flex;gap:8px;margin-top:12px}
-.note{font-size:13px;color:var(--mute)}
-</style>
-<section class="band" id="renders">
-  <h2>Concept renders</h2>
-  <p class="lede">AI-generated concept renders of the same masterplan. They show the intended character and mood, not final design.</p>
-  <div class="gal"><div class="track" id="track"></div>
-    <div class="gnav"><button class="btn" id="gprev" aria-label="Previous render">‹ Previous</button><button class="btn" id="gnext" aria-label="Next render">Next ›</button></div></div>
-</section>
-
-<style>
-.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:1240px;margin-bottom:26px}
-.nums div{border:1px solid var(--line);border-radius:12px;padding:16px}
-.nums b{display:block;font:600 clamp(24px,2.6vw,32px) Cinzel,serif;color:#f3d79a}
-.nums span{font-size:14px;color:var(--mute)}
-table{width:100%;max-width:1240px;border-collapse:collapse;font-size:15px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(226,182,92,.2);vertical-align:top}
-th{color:var(--gold);font-weight:600;font-size:14px}td.n{text-align:right;white-space:nowrap}
-footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid rgba(226,182,92,.2)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold)}}
-</style>
-<section class="band" id="numbers">
-  <h2>Cars below, people on top</h2>
-  <p class="lede">One 120 ft green spine runs 600 ft from a landmark gateway to an anchor. Most cars go straight into a basement off the slip road, so the spine stays for people.</p>
-  <div class="nums">
-    <div><b>300 × 819 ft</b><span>frontage × depth, about 900 marla</span></div>
-    <div><b>474,000 sq ft</b><span>commercial floor area, FAR about 1.9</span></div>
-    <div><b>≈2,000</b><span>standing capacity in the square</span></div>
-    <div><b>750–880</b><span>car spaces plus motorbike bays</span></div>
+<section class="band" id="programme"><div class="wrap">
+  <div class="kick rv">Programme</div>
+  <h2 class="rv">What goes where</h2>
+  <div class="prog">
+    <div class="big rv"><b>474,000</b><span>sq ft of commercial floor area</span><div class="sub"><div><b>≈1.9</b><span>floor area ratio</span></div><div><b>5</b><span>zones</span></div></div></div>
+    <div class="bars rv" id="bars">
+      <div class="br"><div class="h"><b>Gateway towers · G+9</b><span>176,000 sq ft</span></div><div class="t"><i data-w="100" style="background:var(--gold)"></i></div><small>Flagship podium · offices or serviced apartments · sky restaurants</small></div>
+      <div class="br"><div class="h"><b>Textile Walk · G+3</b><span>153,600 sq ft</span></div><div class="t"><i data-w="87" style="background:var(--terra)"></i></div><small>Brands · cafés · clinics · gyms · academies</small></div>
+      <div class="br"><div class="h"><b>Leisure and food · G+3</b><span>83,200 sq ft</span></div><div class="t"><i data-w="47" style="background:var(--violet)"></i></div><small>Cinema · Fun Zone · food hall · banquet halls</small></div>
+      <div class="br"><div class="h"><b>Anchor · G+1 + 3 decks</b><span>61,600 sq ft</span></div><div class="t"><i data-w="35" style="background:var(--blue)"></i></div><small>Hypermarket · department store · parking · Sky Sports</small></div>
+      <div class="br"><div class="h"><b>Ghanta Ghar Square</b><span>30,000 sq ft open</span></div><div class="t"><i data-w="17" style="background:var(--gold2)"></i></div><small>Stage · flush fountain · clock tower</small></div>
+    </div>
   </div>
-  <table class="stack">
-    <thead><tr><th>Zone</th><th>Floors</th><th>Main uses</th><th style="text-align:right">GFA (sq ft)</th></tr></thead>
-    <tbody>
-      <tr><td>A · Gateway towers</td><td>G+9</td><td>Flagship podium, offices or serviced apartments, sky restaurants</td><td class="n">176,000</td></tr>
-      <tr><td>B · Textile Walk</td><td>G+3</td><td>Shops, cafés, clinics, gyms, rooftop dining</td><td class="n">153,600</td></tr>
-      <tr><td>C · Ghanta Ghar Square</td><td>Open</td><td>Stage, fountain, clock tower, events</td><td class="n">–</td></tr>
-      <tr><td>D · Leisure blocks</td><td>G+3</td><td>Cinema, Fun Zone, food hall, banquet halls</td><td class="n">83,200</td></tr>
-      <tr><td>E · Anchor</td><td>G+1, decks L2–L4</td><td>Hypermarket, parking, Sky Sports deck</td><td class="n">61,600</td></tr>
-    </tbody>
-  </table>
-</section>
-<footer>Concept design for discussion, December 2026. The 3D model is a massing study drawn to the plan dimensions. The renders and film are AI-generated concept imagery. Areas and parking are first-pass estimates, subject to FDA approval.</footer>
+  <div class="roofs rv">
+    <div><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11M10 20v-6h4v6"/></svg><b>Sky restaurants</b><span>tower crowns</span></div>
+    <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/></svg><b>Padel and futsal</b><span>anchor roof</span></div>
+    <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="1"/><path d="M8 21h8M12 17v4"/></svg><b>Open-air cinema</b><span>leisure roof</span></div>
+    <div><svg viewBox="0 0 24 24"><path d="M3 10h18M5 10l2-5h10l2 5M6 10v9M18 10v9"/></svg><b>Terrace dining</b><span>Textile Walk roofs</span></div>
+  </div>
+</div></section>
+
+<style>
+#events{background:linear-gradient(180deg,#160f18,#120d14)}
+.week{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.day{position:relative;border-radius:16px;overflow:hidden;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:#221826 center/cover}
+.day::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,13,20,.1),rgba(18,13,20,.92))}
+.day>*{position:relative}.day .d{font:600 13px Inter;color:var(--gold)}.day b{font:600 20px Cinzel,serif;color:#fff;margin-top:4px;display:block;line-height:1.15}.day span{font-size:13.5px;color:#e2d6c6}
+.year{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:16px;padding-bottom:4px}
+.yr{flex:0 0 220px;scroll-snap-align:start;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg2)}
+.yr .s{font-size:13px;color:var(--gold)}.yr b{display:block;font-size:16px;margin-top:4px;font-weight:500}
+.sub2{font:600 15px Inter;color:var(--mute);margin:34px 0 0}
+@media(max-width:860px){.week{grid-template-columns:repeat(2,minmax(0,1fr))}.day{min-height:180px}}
+</style>
+<section class="band" id="events"><div class="wrap">
+  <div class="kick rv">Life all year</div>
+  <h2 class="rv">A reason to come back every week</h2>
+  <div class="week rv">
+    <div class="day" style="background-image:url(img/r7-square.jpg)"><div class="d">Thursday</div><b>Qawwali and Sufi night</b><span>Square stage</span></div>
+    <div class="day" style="background-image:url(img/r4-textile-walk.jpg)"><div class="d">Friday</div><b>Night market</b><span>Spine closed to cars</span></div>
+    <div class="day" style="background-image:url(img/r5-arcades.jpg)"><div class="d">Saturday</div><b>Live music and comedy</b><span>Square and sky bridge</span></div>
+    <div class="day" style="background-image:url(img/r3-canopy.jpg)"><div class="d">Sunday</div><b>Family day</b><span>Fountains, shows, play</span></div>
+  </div>
+  <div class="sub2 rv">Through the year</div>
+  <div class="year rv">
+    <div class="yr"><div class="s">Cricket season</div><b>Big-screen match nights on the media façade</b></div>
+    <div class="yr"><div class="s">Ramadan</div><b>Night bazaar, sehri food street, iftar on the terraces</b></div>
+    <div class="yr"><div class="s">Chand Raat and Eid</div><b>Mehndi and bangle stalls, Eid mela</b></div>
+    <div class="yr"><div class="s">Spring and autumn</div><b>Lawn and fashion exhibitions</b></div>
+    <div class="yr"><div class="s">14 August</div><b>Independence Day concert and light show</b></div>
+    <div class="yr"><div class="s">Winter</div><b>Wedding expo, food festival, New Year countdown</b></div>
+  </div>
+</div></section>
+
+<style>
+.films{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:start}
+.films figure{margin:0}.films figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+video{width:100%;display:block;border-radius:14px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+@media(max-width:860px){.films{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="film"><div class="wrap">
+  <div class="kick rv">Film</div>
+  <h2 class="rv">See it at dusk</h2>
+  <div class="films rv">
+    <figure><video controls playsinline preload="metadata" poster="img/poster.jpg" src="film.mp4"></video><figcaption>Concept film · 40 seconds</figcaption></figure>
+    <figure><video controls playsinline preload="none" poster="img/massing-poster.jpg" src="massing.mp4"></video><figcaption>3D massing flythrough to true dimensions · 46 seconds</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:clamp(110px,13vw,190px);gap:10px}
+.grid button{padding:0;border:0;border-radius:12px;overflow:hidden;background:#1d151f;position:relative}
+.grid img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}.grid button:hover img{transform:scale(1.04)}
+.grid button span{position:absolute;left:10px;right:10px;bottom:8px;font-size:13px;color:#fff;text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+.g1{grid-column:span 4;grid-row:span 2}.g2{grid-column:span 2;grid-row:span 2}.g3,.g4,.g5{grid-column:span 2}.g6,.g7{grid-column:span 3;grid-row:span 2}.g8,.g9{grid-column:span 3}
+@media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:120px}.grid button{grid-column:span 1!important;grid-row:span 1!important}.grid .g1{grid-column:span 2!important;grid-row:span 2!important}.grid button span{display:none}}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(8,5,10,.96);display:none;align-items:center;justify-content:center;padding:56px 12px 70px}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:8px}
+#lb .cap{position:absolute;left:0;right:0;bottom:22px;text-align:center;color:#efe4d4;font-size:15px;padding:0 70px}
+#lb .x{position:absolute;top:10px;right:12px}#lb .p{position:absolute;left:12px;top:50%}#lb .nx{position:absolute;right:12px;top:50%}
+</style>
+<section class="band" id="renders"><div class="wrap">
+  <div class="kick rv">Renders</div>
+  <h2 class="rv">The character, at a glance</h2>
+  <p class="lede rv">AI-generated concept imagery of the same masterplan. Tap any image to view it full screen.</p>
+  <div class="grid rv" id="grid"></div>
+</div></section>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Render viewer"><img alt=""><div class="cap"></div><button class="btn x" aria-label="Close">✕</button><button class="btn p" aria-label="Previous">‹</button><button class="btn nx" aria-label="Next">›</button></div>
+
+<style>
+.ph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:30px}
+.phs{position:relative;padding:22px 20px 20px;border-top:3px solid var(--gold);background:var(--bg2);border-radius:0 0 12px 12px}
+.phs:nth-child(2){border-color:var(--terra)}.phs:nth-child(3){border-color:var(--blue)}
+.phs .n{font:600 13px Inter;color:var(--gold)}.phs b{display:block;font:600 22px Cinzel,serif;margin:4px 0 8px;color:#fff}.phs span{font-size:14px;color:var(--mute)}
+.apv{display:flex;flex-wrap:wrap;gap:8px}.apv span{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-size:14px}
+@media(max-width:760px){.ph{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="delivery"><div class="wrap">
+  <div class="kick rv">Delivery</div>
+  <h2 class="rv">Built in three phases</h2>
+  <div class="ph rv">
+    <div class="phs"><div class="n">Phase 1</div><b>Road presence</b><span>Slip road, gateway towers, first Textile Walk blocks, front basement</span></div>
+    <div class="phs"><div class="n">Phase 2</div><b>Footfall engine</b><span>Rest of the high street, square, leisure blocks, anchor and decks</span></div>
+    <div class="phs"><div class="n">Phase 3</div><b>Destination layer</b><span>Sky bridge, sports deck, roof fit-outs, media façade</span></div>
+  </div>
+  <div class="sub2 rv" style="margin:0 0 12px">Approvals to confirm</div>
+  <div class="apv rv"><span>FDA land use, FAR, heights, parking</span><span>Highway access for the slip road</span><span>Traffic impact assessment</span><span>CAA height clearance</span><span>Punjab EPA</span><span>Rescue 1122 fire</span></div>
+</div></section>
+
+<style>
+footer{padding:clamp(48px,7vw,96px) max(5vw,16px) 40px;background:#0d0910;border-top:1px solid rgba(226,182,92,.2)}
+.ft{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:end}
+.ft h2{font-size:clamp(30px,4vw,48px);color:var(--gold2)}
+.ft .by{margin-top:14px;font-size:17px;color:var(--mute)}.ft .by b{font:600 20px Cinzel,serif;color:#fff}
+.ft p{color:var(--mute);font-size:13.5px;margin:0}
+@media(max-width:760px){.ft{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer><div class="ft">
+  <div><h2>The District FSD</h2><div class="by">Masterplan concept by<br><b>Haider Ali Khan</b> · EPI Consultants</div></div>
+  <p>Concept design for discussion, December 2026. The 3D model is a massing study drawn to the plan dimensions. Renders and film are AI-generated concept imagery. Areas and parking are first-pass estimates, subject to FDA approval.</p>
+</div></footer>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script>
 {
-const STOPS = [
-  { n: 'Arrival', t: 'Arrival from Satiana Road', d: 'A 300 ft frontage on Main Satiana Road with a 50 ft slip road. Cars drop into the basement at the gateway; the spine stays for people.', f: ['300 × 819 ft', '≈900 marla', '50 ft slip road'], pos: [-270, 340, -340], look: [175, 40, 560] },
-  { n: 'Gateway', t: 'Gateway towers', d: 'Twin G+9 towers frame a woven gold canopy over the water court. Flagship retail below, offices or serviced apartments above, sky restaurants on top.', f: ['G+9', '176,000 sq ft'], pos: [150, 38, -95], look: [150, 42, 140] },
-  { n: 'Textile Walk', t: 'Textile Walk', d: 'A 120 ft spine of shaded arcades, slow one-way lanes and a 46 ft green median with kiosks, trees and shade sails.', f: ['120 ft spine', 'G+3', '153,600 sq ft'], pos: [109, 13, 250], look: [150, 20, 520] },
-  { n: 'Square', t: 'Ghanta Ghar Square', d: 'A 300 × 100 ft square with a stage, flush fountain and clock tower. The spine closes to cars on event nights.', f: ['≈2,000 standing', '30,000 sq ft'], pos: [292, 52, 440], look: [140, 16, 498] },
-  { n: 'Leisure', t: 'Leisure and food', d: 'Cinema and Fun Zone on one side; food hall, restaurants and banquet halls on the other; rooftop dining and an open-air cinema above.', f: ['83,200 sq ft', 'G+3'], pos: [330, 140, 520], look: [150, 40, 590] },
-  { n: 'Sky Sports', t: 'Sky Sports deck', d: 'The anchor stacks a hypermarket, three parking decks and a rooftop deck with padel, futsal and cricket nets.', f: ['4 padel courts', '≈285 deck spaces'], pos: [300, 215, 600], look: [140, 78, 712] },
-  { n: 'Overview', t: 'The whole district', d: 'Cars below, people on top: about 474,000 sq ft of shops, food, leisure and events for the 30+ residential towns around it.', f: ['474,000 sq ft', 'FAR ≈1.9', '750–880 cars'], pos: [520, 480, 1100], look: [150, 20, 420] },
-];
-const RENDERS = [
-  ['r1-aerial.jpg', 'Aerial: gateway, spine, square and Sky Sports deck'], ['r2-towers.jpg', 'Gateway towers on Main Satiana Road'], ['r3-canopy.jpg', 'Arrival court under the woven canopy'],
-  ['r4-textile-walk.jpg', 'Textile Walk under the shade sails'], ['r5-arcades.jpg', 'Arcade dining beneath jaali facades'], ['r6-terraces.jpg', 'View down the spine from a terrace'],
-  ['r7-square.jpg', 'Ghanta Ghar Square on a gig night'], ['r8-sky-sports.jpg', 'Sky Sports deck on the anchor roof'], ['r9-aerial-sunset.jpg', 'Aerial at sunset with the slip road and car park'],
-];
 const $ = id => document.getElementById(id);
+const rio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rio.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+document.querySelectorAll('.rv').forEach(el => rio.observe(el));
+const bio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { document.querySelectorAll('#bars i[data-w]').forEach(i => { i.style.width = i.dataset.w + '%'; }); bio.disconnect(); } }, { threshold: .3 });
+bio.observe($('bars'));
+const onScroll = () => { const h = document.documentElement; $('bar').style.width = (h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight) * 100) + '%'; };
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+const nio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { document.querySelectorAll('#links a').forEach(a => { const on = a.getAttribute('href') === '#' + e.target.id; a.classList.toggle('on', on); if (on) $('links').scrollTo({ left: a.offsetLeft - 40, behavior: 'smooth' }); }); } }), { rootMargin: '-45% 0px -50% 0px' });
+['site', 'moves', 'section', 'explore', 'programme', 'events', 'film', 'renders', 'delivery'].forEach(id => nio.observe($(id)));
+$('keys').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const on = b.getAttribute('aria-pressed') !== 'true';
+  document.querySelectorAll('#keys button').forEach(x => x.setAttribute('aria-pressed', String(x === b && on)));
+  $('plan').classList.toggle('f', on); document.querySelectorAll('#plan .zone').forEach(z => z.classList.toggle('on', on && z.dataset.z === b.dataset.z)); });
+const figs = document.querySelectorAll('.mv .fig img');
+const sio = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = +e.target.dataset.i; document.querySelectorAll('.step').forEach(s => s.classList.toggle('on', s === e.target)); figs.forEach((f, j) => f.classList.toggle('on', j === i)); } }), { rootMargin: '-45% 0px -45% 0px' });
+document.querySelectorAll('.step').forEach(s => sio.observe(s));
+const STOPS = [
+  { n: 'Arrival', t: 'Arrival from Satiana Road', d: 'A 300 ft frontage with a 50 ft slip road. Cars drop into the basement at the gateway; the spine stays for people.', f: ['300 × 819 ft', '≈900 marla', '50 ft slip road'], pos: [-270, 340, -340], look: [175, 40, 560] },
+  { n: 'Gateway', t: 'Gateway towers', d: 'Twin G+9 towers frame a woven gold canopy over the water court.', f: ['G+9', '176,000 sq ft'], pos: [150, 38, -95], look: [150, 42, 140] },
+  { n: 'Textile Walk', t: 'Textile Walk', d: 'Shaded arcades, slow one-way lanes and a 46 ft green median with kiosks, trees and shade sails.', f: ['120 ft spine', 'G+3', '153,600 sq ft'], pos: [109, 13, 250], look: [150, 20, 520] },
+  { n: 'Square', t: 'Ghanta Ghar Square', d: 'Stage, flush fountain and clock tower. The spine closes to cars on event nights.', f: ['≈2,000 standing', '30,000 sq ft'], pos: [292, 52, 440], look: [140, 16, 498] },
+  { n: 'Leisure', t: 'Leisure and food', d: 'Cinema and Fun Zone on one side; food hall and banquet halls on the other; dining and an open-air cinema above.', f: ['83,200 sq ft', 'G+3'], pos: [330, 140, 520], look: [150, 40, 590] },
+  { n: 'Sky Sports', t: 'Sky Sports deck', d: 'Hypermarket, three parking decks and a rooftop deck with padel, futsal and cricket nets.', f: ['4 padel courts', '≈285 deck spaces'], pos: [300, 215, 600], look: [140, 78, 712] },
+  { n: 'Overview', t: 'The whole district', d: 'Cars below, people on top: 474,000 sq ft of shops, food, leisure and events.', f: ['474,000 sq ft', 'FAR ≈1.9', '≈880 cars'], pos: [520, 480, 1100], look: [150, 20, 420] },
+];
 let cur = 0;
 $('chips').innerHTML = STOPS.map((s, i) => `<button role="tab" data-i="${i}" aria-current="${i === 0}">${i + 1} · ${s.n}</button>`).join('');
 const show = (i, move = true) => {
   cur = (i + STOPS.length) % STOPS.length; const s = STOPS[cur];
   $('c-k').textContent = `Stop ${cur + 1} of ${STOPS.length}`; $('c-t').textContent = s.t; $('c-d').textContent = s.d;
   $('c-f').innerHTML = s.f.map(x => `<span>${x}</span>`).join('');
-  document.querySelectorAll('#chips button').forEach((b, j) => b.setAttribute('aria-current', j === cur));
+  document.querySelectorAll('#chips button').forEach((b, j) => b.setAttribute('aria-current', String(j === cur)));
   { const c = $('chips'), b = c.querySelector(`button[data-i="${cur}"]`); c.scrollTo({ left: b.offsetLeft - c.offsetLeft - 8, behavior: 'smooth' }); }
   if (move && window.district) window.district.goTo(s.pos, s.look, 2.4);
 };
@@ -209,21 +430,27 @@ $('fly').onclick = () => { if (!window.district) return; window.district.flying(
 addEventListener('district-fly', e => { $('fly').textContent = e.detail.on ? 'Stop fly-through' : 'Play fly-through'; document.querySelector('.card').style.visibility = e.detail.on ? 'hidden' : 'visible'; if (!e.detail.on) $('flycap').style.opacity = 0; });
 addEventListener('district-caption', e => { const c = e.detail, fc = $('flycap'); if (!c) { fc.style.opacity = 0; return; } fc.querySelector('h3').textContent = c.t; fc.querySelector('p').textContent = c.s; fc.style.opacity = 1; });
 addEventListener('district-progress', e => { if (e.detail.p >= 1) { $('veil').style.opacity = 0; setTimeout(() => $('veil').remove(), 700); } });
-addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const d = e.key === 'ArrowRight' ? 1 : -1; if (document.activeElement?.closest('.gal')) { step(d); e.preventDefault(); } else if (document.activeElement?.tagName !== 'VIDEO') show(cur + d); });
-document.querySelectorAll('table.stack').forEach(t => { const h = [...t.rows[0].cells].map(c => c.textContent.trim()); [...t.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; })); });
-$('track').innerHTML = RENDERS.map(([f, c]) => `<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
-const step = d => { const t = $('track'), w = t.querySelector('figure').getBoundingClientRect().width + 14; t.scrollBy({ left: d * w }); };
-$('gprev').onclick = () => step(-1); $('gnext').onclick = () => step(1);
-window.addEventListener('error', e => { const m = $('veil-msg'); if (m) m.textContent = '3D view could not start in this browser. The film and renders below still work.'; });
-}
-</script>
-<script>
-{
-  let loaded = false;
-  const load3d = () => { if (loaded) return; loaded = true; import('./app.js').catch(() => { const m = document.getElementById('veil-msg'); if (m) m.textContent = '3D view could not load in this browser. The film and renders below still work.'; }); };
-  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load3d(); io.disconnect(); } }, { rootMargin: '400px' });
-  io.observe(document.getElementById('explore'));
-  document.querySelectorAll('a[href="#explore"]').forEach(a => a.addEventListener('click', load3d));
+const RENDERS = [
+  ['r1-aerial.jpg', 'Aerial: gateway, spine, square and Sky Sports deck'], ['r3-canopy.jpg', 'Arrival court under the woven canopy'], ['r2-towers.jpg', 'Gateway towers on Satiana Road'],
+  ['r5-arcades.jpg', 'Arcade dining under jaali facades'], ['r8-sky-sports.jpg', 'Sky Sports deck'], ['r7-square.jpg', 'Ghanta Ghar Square on a gig night'],
+  ['r4-textile-walk.jpg', 'Textile Walk under the shade sails'], ['r6-terraces.jpg', 'View down the spine from a terrace'], ['r9-aerial-sunset.jpg', 'Aerial at sunset'],
+];
+$('grid').innerHTML = RENDERS.map(([f, c], i) => `<button class="g${i + 1}" data-i="${i}" aria-label="Open: ${c}"><img src="img/${f}" alt="${c}" loading="lazy"><span>${c}</span></button>`).join('');
+let li = 0; const lb = $('lb'), lbi = lb.querySelector('img');
+const open = i => { li = (i + RENDERS.length) % RENDERS.length; lbi.src = 'img/' + RENDERS[li][0]; lbi.alt = RENDERS[li][1]; lb.querySelector('.cap').textContent = RENDERS[li][1]; lb.classList.add('on'); lb.querySelector('.x').focus(); };
+const close = () => lb.classList.remove('on');
+$('grid').addEventListener('click', e => { const b = e.target.closest('button'); if (b) open(+b.dataset.i); });
+lb.querySelector('.x').onclick = close; lb.querySelector('.p').onclick = () => open(li - 1); lb.querySelector('.nx').onclick = () => open(li + 1);
+lb.addEventListener('click', e => { if (e.target === lb) close(); });
+addEventListener('keydown', e => {
+  if (lb.classList.contains('on')) { if (e.key === 'Escape') close(); if (e.key === 'ArrowRight') open(li + 1); if (e.key === 'ArrowLeft') open(li - 1); return; }
+  if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && document.activeElement && document.activeElement.closest('#explore')) show(cur + (e.key === 'ArrowRight' ? 1 : -1));
+});
+let loaded = false;
+const load3d = () => { if (loaded) return; loaded = true; import('./app.js').catch(() => { const m = $('veil-msg'); if (m) m.textContent = '3D view could not load in this browser. The film and renders still work.'; }); };
+const lio = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load3d(); lio.disconnect(); } }, { rootMargin: '600px' });
+lio.observe($('explore'));
+document.querySelectorAll('a[href="#explore"]').forEach(a => a.addEventListener('click', load3d));
 }
 </script>
 </body>
