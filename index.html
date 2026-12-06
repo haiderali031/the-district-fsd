@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The District FSD</title>
+<meta property="og:title" content="The District FSD"><meta property="og:description" content="Concept masterplan on Satiana Road, Faisalabad: interactive 3D model, films and renders."><meta property="og:image" content="img/thumb.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a night-time sales gallery, calm and confident, gold on dusk.
+   IDEA: a developer's marketing suite: a live model you walk, a film, a wall of renders.
+   PICTURE: the 3D district itself fills the first screen.
+   COLOUR and TYPE: dusk plum-black, warm stone, one gold accent; Cinzel from the client board, Inter for text.
+   LAYOUT: full-bleed model, glass panel docked bottom-left, film and renders below. */
+:root{color-scheme:dark;--bg:#120d14;--panel:rgba(20,14,22,.78);--ink:#f4ece0;--mute:#c9b9a6;--gold:#e2b65c;--line:rgba(226,182,92,.35)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:600;line-height:1.05;margin:0;text-wrap:balance}
+a{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#explore{position:relative;height:100svh;min-height:560px;background:#0d0910;overflow:hidden}
+#stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
+.top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px max(3vw,16px);pointer-events:none;background:linear-gradient(rgba(13,9,16,.75),rgba(13,9,16,0))}
+.brand h1{font-size:clamp(26px,3.6vw,44px);color:#f3d79a}
+.brand p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
+.nav a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:rgba(20,14,22,.55);min-height:40px;display:inline-flex;align-items:center}
+.dock{position:absolute;left:max(3vw,16px);right:max(3vw,16px);bottom:18px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:14px;align-items:end;pointer-events:none}
+.card{pointer-events:auto;background:var(--panel);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.card .k{color:var(--gold);font-size:13px;font-weight:600}
+.card h2{font-size:clamp(22px,2.4vw,30px);margin:4px 0 8px}
+.card p{margin:0;color:#e9dfd1;font-size:15px}
+.figs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.figs span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(226,182,92,.14);color:#f3d79a;white-space:nowrap}
+.ctl{pointer-events:auto;display:flex;flex-direction:column;gap:10px}
+.row{display:flex;gap:8px;align-items:center}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px)}
+.btn.primary{background:var(--gold);color:#1b1208;border-color:var(--gold);font-weight:600}
+.chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px;scrollbar-width:none}
+.chips button{flex:none;scroll-snap-align:start;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-size:14px;white-space:nowrap}
+.chips button[aria-current=true]{background:#f3d79a;color:#1b1208;border-color:#f3d79a}
+.hint{font-size:13px;color:var(--mute)}
+#veil{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(13,9,16,.35),rgba(13,9,16,.75)),#0d0910 url(img/r1-aerial.jpg) center/cover;transition:opacity .6s;z-index:5}
+#veil div{text-align:center;color:#efe4d4;text-shadow:0 2px 12px rgba(0,0,0,.6)}#veil b{display:block;font:600 26px Cinzel,serif;color:#f3d79a;margin-bottom:8px}
+#flycap{position:absolute;left:max(3vw,16px);bottom:150px;opacity:0;transition:opacity .5s;pointer-events:none;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#flycap h3{font-size:clamp(26px,4vw,48px);color:#f3d79a}#flycap p{margin:8px 0 0;font-size:clamp(15px,1.6vw,20px)}
+@media(max-width:760px){#explore{height:84svh}.dock{grid-template-columns:minmax(0,1fr);bottom:12px}.card{padding:12px 14px}.card h2{font-size:20px;margin:2px 0 4px}.card p{font-size:13.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.figs{display:none}.nav{display:none}.hint{display:none}#flycap{bottom:230px}}
+</style>
+<section id="explore" aria-label="Interactive 3D model">
+  <div id="stage"></div>
+  <div class="top">
+    <div class="brand"><h1>The District FSD</h1><p>Satiana Road, Faisalabad · concept masterplan, about 900 marla</p></div>
+    <nav class="nav" aria-label="Sections"><a href="#film">Film</a><a href="#renders">Renders</a><a href="#numbers">Numbers</a></nav>
+  </div>
+  <div id="flycap"><h3></h3><p></p></div>
+  <div class="dock">
+    <article class="card" aria-live="polite"><div class="k" id="c-k">Stop 1 of 7</div><h2 id="c-t">Arrival from Satiana Road</h2><p id="c-d"></p><div class="figs" id="c-f"></div></article>
+    <div class="ctl">
+      <div class="chips" id="chips" role="tablist" aria-label="Tour stops"></div>
+      <div class="row">
+        <button class="btn" id="prev" aria-label="Previous stop">‹</button>
+        <button class="btn" id="next" aria-label="Next stop">›</button>
+        <button class="btn primary" id="fly">Play fly-through</button>
+        <span class="hint">Drag to orbit · right-drag to pan · scroll to zoom</span>
+      </div>
+    </div>
+  </div>
+  <div id="veil"><div><b>The District FSD</b><span id="veil-msg">Building the district…</span></div></div>
+</section>
+
+<style>
+#film h2,#renders h2,#numbers h2{font-size:clamp(28px,3.4vw,44px);margin-bottom:10px}
+.lede{color:var(--mute);max-width:68ch;margin:0 0 22px}
+h3.sub{font-size:clamp(22px,2.4vw,30px);margin:40px 0 8px}
+video{width:100%;max-width:1240px;display:block;border-radius:14px;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+</style>
+<section class="band" id="film">
+  <h2>The film</h2>
+  <p class="lede">Forty seconds from Satiana Road through the gateway, along Textile Walk, into the square on a gig night and up to the rooftop sports deck.</p>
+  <video controls playsinline preload="metadata" poster="img/poster.jpg" src="film.mp4"></video>
+  <h3 class="sub">3D massing flythrough</h3>
+  <p class="lede">The same route through the 3D model, drawn to the plan's true dimensions: 300 ft frontage, 819 ft depth, real heights.</p>
+  <video controls playsinline preload="none" poster="img/massing-poster.jpg" src="massing.mp4"></video>
+</section>
+
+<style>
+.gal{position:relative;max-width:1240px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding-bottom:6px}
+.track figure{flex:none;scroll-snap-align:start;margin:0}
+.track img{height:clamp(200px,34vw,460px);width:auto;max-width:86vw;aspect-ratio:1376/768;object-fit:cover;border-radius:12px;display:block;background:#1d151f}
+.track figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.gnav{display:flex;gap:8px;margin-top:12px}
+.note{font-size:13px;color:var(--mute)}
+</style>
+<section class="band" id="renders">
+  <h2>Concept renders</h2>
+  <p class="lede">AI-generated concept renders of the same masterplan. They show the intended character and mood, not final design.</p>
+  <div class="gal"><div class="track" id="track"></div>
+    <div class="gnav"><button class="btn" id="gprev" aria-label="Previous render">‹ Previous</button><button class="btn" id="gnext" aria-label="Next render">Next ›</button></div></div>
+</section>
+
+<style>
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;max-width:1240px;margin-bottom:26px}
+.nums div{border:1px solid var(--line);border-radius:12px;padding:16px}
+.nums b{display:block;font:600 clamp(24px,2.6vw,32px) Cinzel,serif;color:#f3d79a}
+.nums span{font-size:14px;color:var(--mute)}
+table{width:100%;max-width:1240px;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(226,182,92,.2);vertical-align:top}
+th{color:var(--gold);font-weight:600;font-size:14px}td.n{text-align:right;white-space:nowrap}
+footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid rgba(226,182,92,.2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold)}}
+</style>
+<section class="band" id="numbers">
+  <h2>Cars below, people on top</h2>
+  <p class="lede">One 120 ft green spine runs 600 ft from a landmark gateway to an anchor. Most cars go straight into a basement off the slip road, so the spine stays for people.</p>
+  <div class="nums">
+    <div><b>300 × 819 ft</b><span>frontage × depth, about 900 marla</span></div>
+    <div><b>474,000 sq ft</b><span>commercial floor area, FAR about 1.9</span></div>
+    <div><b>≈2,000</b><span>standing capacity in the square</span></div>
+    <div><b>750–880</b><span>car spaces plus motorbike bays</span></div>
+  </div>
+  <table class="stack">
+    <thead><tr><th>Zone</th><th>Floors</th><th>Main uses</th><th style="text-align:right">GFA (sq ft)</th></tr></thead>
+    <tbody>
+      <tr><td>A · Gateway towers</td><td>G+9</td><td>Flagship podium, offices or serviced apartments, sky restaurants</td><td class="n">176,000</td></tr>
+      <tr><td>B · Textile Walk</td><td>G+3</td><td>Shops, cafés, clinics, gyms, rooftop dining</td><td class="n">153,600</td></tr>
+      <tr><td>C · Ghanta Ghar Square</td><td>Open</td><td>Stage, fountain, clock tower, events</td><td class="n">–</td></tr>
+      <tr><td>D · Leisure blocks</td><td>G+3</td><td>Cinema, Fun Zone, food hall, banquet halls</td><td class="n">83,200</td></tr>
+      <tr><td>E · Anchor</td><td>G+1, decks L2–L4</td><td>Hypermarket, parking, Sky Sports deck</td><td class="n">61,600</td></tr>
+    </tbody>
+  </table>
+</section>
+<footer>Concept design for discussion, December 2026. The 3D model is a massing study drawn to the plan dimensions. The renders and film are AI-generated concept imagery. Areas and parking are first-pass estimates, subject to FDA approval.</footer>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+{
+const STOPS = [
+  { n: 'Arrival', t: 'Arrival from Satiana Road', d: 'A 300 ft frontage on Main Satiana Road with a 50 ft slip road. Cars drop into the basement at the gateway; the spine stays for people.', f: ['300 × 819 ft', '≈900 marla', '50 ft slip road'], pos: [-270, 340, -340], look: [175, 40, 560] },
+  { n: 'Gateway', t: 'Gateway towers', d: 'Twin G+9 towers frame a woven gold canopy over the water court. Flagship retail below, offices or serviced apartments above, sky restaurants on top.', f: ['G+9', '176,000 sq ft'], pos: [150, 38, -95], look: [150, 42, 140] },
+  { n: 'Textile Walk', t: 'Textile Walk', d: 'A 120 ft spine of shaded arcades, slow one-way lanes and a 46 ft green median with kiosks, trees and shade sails.', f: ['120 ft spine', 'G+3', '153,600 sq ft'], pos: [109, 13, 250], look: [150, 20, 520] },
+  { n: 'Square', t: 'Ghanta Ghar Square', d: 'A 300 × 100 ft square with a stage, flush fountain and clock tower. The spine closes to cars on event nights.', f: ['≈2,000 standing', '30,000 sq ft'], pos: [292, 52, 440], look: [140, 16, 498] },
+  { n: 'Leisure', t: 'Leisure and food', d: 'Cinema and Fun Zone on one side; food hall, restaurants and banquet halls on the other; rooftop dining and an open-air cinema above.', f: ['83,200 sq ft', 'G+3'], pos: [330, 140, 520], look: [150, 40, 590] },
+  { n: 'Sky Sports', t: 'Sky Sports deck', d: 'The anchor stacks a hypermarket, three parking decks and a rooftop deck with padel, futsal and cricket nets.', f: ['4 padel courts', '≈285 deck spaces'], pos: [300, 215, 600], look: [140, 78, 712] },
+  { n: 'Overview', t: 'The whole district', d: 'Cars below, people on top: about 474,000 sq ft of shops, food, leisure and events for the 30+ residential towns around it.', f: ['474,000 sq ft', 'FAR ≈1.9', '750–880 cars'], pos: [520, 480, 1100], look: [150, 20, 420] },
+];
+const RENDERS = [
+  ['r1-aerial.jpg', 'Aerial: gateway, spine, square and Sky Sports deck'], ['r2-towers.jpg', 'Gateway towers on Main Satiana Road'], ['r3-canopy.jpg', 'Arrival court under the woven canopy'],
+  ['r4-textile-walk.jpg', 'Textile Walk under the shade sails'], ['r5-arcades.jpg', 'Arcade dining beneath jaali facades'], ['r6-terraces.jpg', 'View down the spine from a terrace'],
+  ['r7-square.jpg', 'Ghanta Ghar Square on a gig night'], ['r8-sky-sports.jpg', 'Sky Sports deck on the anchor roof'], ['r9-aerial-sunset.jpg', 'Aerial at sunset with the slip road and car park'],
+];
+const $ = id => document.getElementById(id);
+let cur = 0;
+$('chips').innerHTML = STOPS.map((s, i) => `<button role="tab" data-i="${i}" aria-current="${i === 0}">${i + 1} · ${s.n}</button>`).join('');
+const show = (i, move = true) => {
+  cur = (i + STOPS.length) % STOPS.length; const s = STOPS[cur];
+  $('c-k').textContent = `Stop ${cur + 1} of ${STOPS.length}`; $('c-t').textContent = s.t; $('c-d').textContent = s.d;
+  $('c-f').innerHTML = s.f.map(x => `<span>${x}</span>`).join('');
+  document.querySelectorAll('#chips button').forEach((b, j) => b.setAttribute('aria-current', j === cur));
+  document.querySelector(`#chips button[data-i="${cur}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (move && window.district) window.district.goTo(s.pos, s.look, 2.4);
+};
+show(0, false);
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
+$('prev').onclick = () => show(cur - 1); $('next').onclick = () => show(cur + 1);
+$('fly').onclick = () => { if (!window.district) return; window.district.flying() ? window.district.stopFly() : window.district.startFly(); };
+addEventListener('district-fly', e => { $('fly').textContent = e.detail.on ? 'Stop fly-through' : 'Play fly-through'; document.querySelector('.card').style.visibility = e.detail.on ? 'hidden' : 'visible'; if (!e.detail.on) $('flycap').style.opacity = 0; });
+addEventListener('district-caption', e => { const c = e.detail, fc = $('flycap'); if (!c) { fc.style.opacity = 0; return; } fc.querySelector('h3').textContent = c.t; fc.querySelector('p').textContent = c.s; fc.style.opacity = 1; });
+addEventListener('district-progress', e => { if (e.detail.p >= 1) { $('veil').style.opacity = 0; setTimeout(() => $('veil').remove(), 700); } });
+addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const d = e.key === 'ArrowRight' ? 1 : -1; if (document.activeElement?.closest('.gal')) { step(d); e.preventDefault(); } else if (document.activeElement?.tagName !== 'VIDEO') show(cur + d); });
+$('track').innerHTML = RENDERS.map(([f, c]) => `<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
+const step = d => { const t = $('track'), w = t.querySelector('figure').getBoundingClientRect().width + 14; t.scrollBy({ left: d * w }); };
+$('gprev').onclick = () => step(-1); $('gnext').onclick = () => step(1);
+window.addEventListener('error', e => { const m = $('veil-msg'); if (m) m.textContent = '3D view could not start in this browser. The film and renders below still work.'; });
+}
+</script>
+<script type="module" src="app.js" onerror="var m=document.getElementById('veil-msg');if(m)m.textContent='3D view could not load. The film and renders below still work.'"></script>
+</body>
+</html>
