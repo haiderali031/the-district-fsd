@@ -207,10 +207,10 @@ const spineMat = new THREE.MeshStandardMaterial({ map: rep(pavingTex, 120 / 16, 
 boxAt(90, 0, 50, 210, 0.2, 650, spineMat, false);
 boxAt(105, 0, 50, 127, 0.25, 650, M.lane, false); boxAt(173, 0, 50, 195, 0.25, 650, M.lane, false);
 // back road + yard
-boxAt(0, 0, 789, 300, 0.14, 819, M.asphalt, false);
-boxAt(0, 0, 760, 300, 0.12, 789, M.lane, false);
+boxAt(0, 0, 769, 300, 0.14, 819, M.asphalt, false);
+boxAt(0, 0, 750, 300, 0.12, 769, M.lane, false);
 // side strips
-boxAt(0, 0, 50, 10, 0.5, 760, M.grass, false); boxAt(290, 0, 50, 300, 0.5, 760, M.grass, false);
+boxAt(0, 0, 50, 10, 0.5, 750, M.grass, false); boxAt(290, 0, 50, 300, 0.5, 750, M.grass, false);
 // square
 const sqMat = new THREE.MeshStandardMaterial({ map: squareTex, roughness: 0.85 }); squareTex.wrapS = squareTex.wrapT = THREE.ClampToEdgeWrapping;
 boxAt(0, 0, 420, 300, 0.3, 520, sqMat, false);
@@ -220,7 +220,10 @@ const median = (z0, z1) => {
   boxAt(127, 0, z0, 173, 1.2, z1, M.sandDark, false); boxAt(129, 0, z0 + 2, 171, 1.4, z1 - 2, M.grass, false);
   for (let z = z0 + 14; z < z1 - 8; z += 26) { trees.push({ x: 134, z }); trees.push({ x: 166, z: z + 13 }); }
 };
-median(170, 410); median(530, 640);
+median(170, 410); median(530, 586);
+{ const rz = 615; const ring = new THREE.Mesh(new THREE.CylinderGeometry(21, 21, 1.2, 48), M.sand); ring.position.set(150, 0.6, rz); ring.receiveShadow = true; scene.add(ring);
+  const isl = new THREE.Mesh(new THREE.CylinderGeometry(18.5, 18.5, 1.7, 48), M.grass); isl.position.set(150, 0.85, rz); isl.receiveShadow = true; scene.add(isl);
+  const glow = new THREE.Mesh(new THREE.TorusGeometry(20.8, 0.35, 6, 72), M.gold); glow.rotation.x = Math.PI / 2; glow.position.set(150, 1.4, rz); scene.add(glow); }
 // water court at gateway
 boxAt(127, 0, 66, 173, 0.5, 146, M.sand, false); boxAt(127, 0, 66, 136, 1.4, 146, M.sand, false); boxAt(164, 0, 66, 173, 1.4, 146, M.sand, false); boxAt(128.5, 0, 67.5, 134.5, 1.6, 144.5, M.water, false); boxAt(165.5, 0, 67.5, 171.5, 1.6, 144.5, M.water, false);
 const jets = []; for (let i = 0; i < 13; i++) [131.5, 168.5].forEach((x, j) => jets.push({ x, y: 4, z: 71 + i * 6, sy: 0.7 + ((i + j) % 3) * 0.3 }));
@@ -310,7 +313,7 @@ addPeople(22, 545, 78, 620, 70, tWest + 0.6);
 boxAt(209, 54, 528, 210.5, 82, 642, new THREE.MeshStandardMaterial({ color: 0, emissive: 0xffd9a0, emissiveIntensity: 0.8 }));
 
 // Zone E: anchor
-const ax0 = 10, ax1 = 290, az0 = 650, az1 = 760;
+const ax0 = 10, ax1 = 290, az0 = 650, az1 = 750;
 const gA = 26, l1 = 46, roofY = 78;
 const asm = shopMat(ax1 - ax0);
 boxAt(ax0, 0, az0 + 12, ax1, gA, az1, [asm, asm, M.roof, M.roof, asm, asm]);
@@ -320,7 +323,7 @@ massBox(ax0, l1, az0, ax1, roofY, az1, 'deck', 3);
 boxAt(ax0 - 1, gA - 1, az0 - 1, ax1 + 1, gA + 1.5, az1 + 1, M.sand);
 boxAt(ax0, roofY, az0, ax1, roofY + 1, az1, M.roof);
 // media facade
-const mediaMesh = new THREE.Mesh(new THREE.PlaneGeometry(190, 46), new THREE.MeshStandardMaterial({ color: 0, emissiveMap: mediaTex('THE DISTRICT          FSD', 'LIVE · WORK                    SHOP · PLAY', 3800, 920, ['#b3184f', '#e8590c', '#0c8599']), emissive: 0xffffff, emissiveIntensity: 0.9 }));
+const mediaMesh = new THREE.Mesh(new THREE.PlaneGeometry(190, 46), new THREE.MeshStandardMaterial({ color: 0, emissiveMap: mediaTex('THE DISTRICT          MART', 'HYPERMARKET                    SKY SPORTS', 3800, 920, ['#b3184f', '#e8590c', '#0c8599']), emissive: 0xffffff, emissiveIntensity: 0.9 }));
 mediaMesh.position.set(150, 54, az0 - 0.6); mediaMesh.rotation.y = Math.PI; scene.add(mediaMesh);
 const mframe = []; mframe.push({ x: 150, y: 77.5, z: az0 - 1, sx: 196 }); mframe.push({ x: 150, y: 30.5, z: az0 - 1, sx: 196 });
 addInst(new THREE.BoxGeometry(1, 1.5, 1.5), M.gold, mframe);
@@ -336,8 +339,8 @@ for (let i = 0; i < 4; i++) {
 boxAt(170, roofY + 1, 664, 276, roofY + 1.3, 726, futsal);
 boxAt(222.6, roofY + 1.3, 664, 223.4, roofY + 1.5, 726, M.white);
 addPeople(176, 668, 270, 722, 10, roofY + 1.3);
-boxAt(22, roofY + 1, 736, 276, roofY + 1.3, 754, new THREE.MeshStandardMaterial({ color: 0x6b8f4e }));
-const poles = []; for (let x = 20; x <= 280; x += 52) { poles.push({ x, y: roofY + 15, z: 662 }); poles.push({ x, y: roofY + 15, z: 756 }); }
+boxAt(22, roofY + 1, 734, 276, roofY + 1.3, 745, new THREE.MeshStandardMaterial({ color: 0x6b8f4e }));
+const poles = []; for (let x = 20; x <= 280; x += 52) { poles.push({ x, y: roofY + 15, z: 662 }); poles.push({ x, y: roofY + 15, z: 747 }); }
 addInst(new THREE.CylinderGeometry(0.5, 0.6, 28, 6), M.dark, poles);
 const heads = poles.map(p => ({ x: p.x, y: roofY + 29, z: p.z, sx: 2.4, sy: 0.8, sz: 2.4 }));
 addInst(new THREE.BoxGeometry(2, 2, 2), new THREE.MeshStandardMaterial({ color: 0, emissive: 0xe6f0ff, emissiveIntensity: 6 }), heads);
@@ -430,9 +433,9 @@ addPeople(128, 172, 172, 408, 160, 1.4); addPeople(128, 532, 172, 638, 80, 1.4);
 addPeople(20, 30, 280, 46, 30); // slip road footpath
 // trees: side strips, Satiana median (palms), back
 const palms = []; for (let x = -1400; x < 1700; x += 35) palms.push({ x, z: -62, s: 1 });
-for (let z = 60; z < 760; z += 24) { if (z > 418 && z < 522) continue; palms.push({ x: 5, z, s: 0.9 }); palms.push({ x: 295, z: z + 12, s: 0.9 }); }
+for (let z = 60; z < 750; z += 24) { if (z > 418 && z < 522) continue; palms.push({ x: 5, z, s: 0.9 }); palms.push({ x: 295, z: z + 12, s: 0.9 }); }
 for (let x = 14; x < 290; x += 26) palms.push({ x, z: 48, s: 0.85 });
-[[20, 426], [80, 426], [220, 426], [280, 426], [20, 514], [280, 514]].forEach(([x, z]) => palms.push({ x, z, s: 1.05 }));
+[[20, 426], [80, 426], [220, 426], [280, 426], [20, 514], [280, 514], [150, 615]].forEach(([x, z]) => palms.push({ x, z, s: 1.05 }));
 // context houses
 const houses = [], houseCol = [], winDots = [];
 const houseZone = (xa, xb, za, zb, dens) => { for (let x = xa; x < xb; x += 62) for (let z = za; z < zb; z += 58) { const d = Math.hypot(x - 150, z - 400); const p = d < 900 ? dens : Math.min(0.85, dens + (d - 900) / 1500); if (rnd() > p) continue; const h = 20 + rnd() * 10; houses.push({ x: x + rnd() * 6, y: h / 2, z: z + rnd() * 6, sx: 32 + rnd() * 8, sy: h, sz: 40 }); houseCol.push(pick([0x8a7d68, 0x998c76, 0x7a6c56, 0xa39780, 0x6f6350])); if (rnd() < 0.5) winDots.push({ x: x + rnd() * 10 - 5, y: h * 0.6, z: z - 20.5, sx: 4, sy: 3, sz: 0.4 }); if (rnd() < 0.25) trees.push({ x: x + 22, z: z + 20 }); } };
@@ -541,8 +544,8 @@ export const CAPS = [
   [7.2, 13.6, 'Gateway', 'Twin G+9 towers under a woven gold canopy'],
   [14.4, 22.6, 'Textile Walk', 'Shaded arcades, kiosks and shade sails along a 120 ft green spine'],
   [23.4, 31.2, 'Ghanta Ghar Square', 'Live music, festivals and screenings for up to 2,000 people'],
-  [32.0, 39.6, 'Sky Sports deck', 'Padel, futsal and cricket nets on the anchor roof'],
-  [40.4, 45.8, 'Cars below, people on top', 'About 900 marla · 474,000 sq ft of shops, food, leisure and events'],
+  [32.0, 39.6, 'The District Mart', 'International hypermarket with a Sky Sports deck on the roof'],
+  [40.4, 45.8, 'Cars below, people on top', 'About 900 marla · 469,000 sq ft of shops, food, leisure and events'],
 ];
 
 const camera = new THREE.PerspectiveCamera(FILM ? 46 : 48, W / H, 1, 20000);
