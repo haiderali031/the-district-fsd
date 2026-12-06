@@ -117,7 +117,7 @@ table{width:100%;max-width:1240px;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid rgba(226,182,92,.2);vertical-align:top}
 th{color:var(--gold);font-weight:600;font-size:14px}td.n{text-align:right;white-space:nowrap}
 footer{padding:24px max(5vw,16px) 40px;color:var(--mute);font-size:13px;border-top:1px solid rgba(226,182,92,.2)}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td.n{text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--gold)}}
 </style>
 <section class="band" id="numbers">
   <h2>Cars below, people on top</h2>
@@ -177,6 +177,7 @@ addEventListener('district-fly', e => { $('fly').textContent = e.detail.on ? 'St
 addEventListener('district-caption', e => { const c = e.detail, fc = $('flycap'); if (!c) { fc.style.opacity = 0; return; } fc.querySelector('h3').textContent = c.t; fc.querySelector('p').textContent = c.s; fc.style.opacity = 1; });
 addEventListener('district-progress', e => { if (e.detail.p >= 1) { $('veil').style.opacity = 0; setTimeout(() => $('veil').remove(), 700); } });
 addEventListener('keydown', e => { if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return; const d = e.key === 'ArrowRight' ? 1 : -1; if (document.activeElement?.closest('.gal')) { step(d); e.preventDefault(); } else if (document.activeElement?.tagName !== 'VIDEO') show(cur + d); });
+document.querySelectorAll('table.stack').forEach(t => { const h = [...t.rows[0].cells].map(c => c.textContent.trim()); [...t.tBodies[0].rows].forEach(r => [...r.cells].forEach((c, i) => { c.dataset.l = h[i] || ''; })); });
 $('track').innerHTML = RENDERS.map(([f, c]) => `<figure><img src="img/${f}" alt="${c}" loading="lazy"><figcaption>${c}</figcaption></figure>`).join('');
 const step = d => { const t = $('track'), w = t.querySelector('figure').getBoundingClientRect().width + 14; t.scrollBy({ left: d * w }); };
 $('gprev').onclick = () => step(-1); $('gnext').onclick = () => step(1);
