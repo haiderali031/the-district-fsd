@@ -604,6 +604,7 @@ if (FILM) {
       if (u >= 1) tween = null;
       controls.update();
     } else controls.update();
+    if (!fly) { const t = controls.target; t.x = Math.min(650, Math.max(-350, t.x)); t.y = Math.min(160, Math.max(0, t.y)); t.z = Math.min(1250, Math.max(-250, t.z)); if (camera.position.y < 4) camera.position.y = 4; }
     draw(); requestAnimationFrame(loop);
   };
   progress(1, 'ready'); loop();

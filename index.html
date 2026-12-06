@@ -27,10 +27,41 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 <body>
 
 <style>
+#home{position:relative;min-height:100svh;display:grid;align-content:space-between;overflow:hidden;background:#0d0910}
+#home .bg{position:absolute;inset:0;background:url(img/r1-aerial.jpg) center/cover;animation:kb 26s ease-out both}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+#home::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,9,16,.6) 0%,rgba(13,9,16,0) 24%,rgba(13,9,16,.3) 46%,rgba(13,9,16,.95) 100%)}
+.hbar{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(4vw,16px)}
+.hbar span{font-size:14px;color:#efe4d4}
+.hero{position:relative;z-index:1;padding:0 max(5vw,16px) clamp(32px,6vh,72px);max-width:1240px}
+.hero h1{font-size:clamp(46px,8.4vw,112px);color:#f6dea4;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.tag{display:flex;align-items:center;gap:14px;margin:16px 0 12px;font:500 clamp(15px,1.7vw,20px) Cinzel,Georgia,serif;color:#f3d79a}
+.tag:before{content:'';width:56px;height:1px;background:var(--gold)}
+.hero p{margin:0;max-width:60ch;font-size:clamp(16px,1.5vw,19px);color:#efe4d4}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px}
+.cta a{min-height:48px;display:inline-flex;align-items:center;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1px solid rgba(243,215,154,.6);color:#fff;background:rgba(20,14,22,.45);backdrop-filter:blur(6px)}
+.cta a.go{background:var(--gold);color:#1b1208;border-color:var(--gold)}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:18px;border-top:1px solid rgba(226,182,92,.35)}
+.facts b{display:block;font:600 clamp(20px,2.2vw,28px) Cinzel,Georgia,serif;color:#f6dea4}.facts span{font-size:13px;color:#d8cbb8}
+@media(max-width:700px) and (orientation:portrait){#home .bg{background-image:url(img/r3-canopy.jpg)}.hbar .nav{display:none}}
+</style>
+<header id="home">
+  <div class="bg" role="img" aria-label="Aerial render of The District FSD at dusk"></div>
+  <div class="hbar"><span>Satiana Road · Faisalabad</span><nav class="nav" aria-label="Sections"><a href="#explore">3D model</a><a href="#film">Film</a><a href="#renders">Renders</a><a href="#numbers">Numbers</a></nav></div>
+  <div class="hero">
+    <h1>The District FSD</h1>
+    <div class="tag">Live · Work · Shop · Play</div>
+    <p>A new commercial destination on Main Satiana Road: twin gateway towers, a shaded green spine, a clock-tower square for gigs and festivals, and a rooftop sports deck.</p>
+    <div class="cta"><a class="go" href="#explore">Enter the 3D model</a><a href="#film">Watch the film</a><a href="#renders">See the renders</a></div>
+    <div class="facts"><div><b>≈900 marla</b><span>300 × 819 ft site</span></div><div><b>474,000 sq ft</b><span>shops, food, leisure</span></div><div><b>120 ft</b><span>green spine</span></div><div><b>≈2,000</b><span>in the square on event nights</span></div></div>
+  </div>
+</header>
+
+<style>
 #explore{position:relative;height:100svh;min-height:560px;background:#0d0910;overflow:hidden}
 #stage{position:absolute;inset:0}#stage canvas{display:block;width:100%;height:100%;touch-action:none}
 .top{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:20px max(3vw,16px);pointer-events:none;background:linear-gradient(rgba(13,9,16,.75),rgba(13,9,16,0))}
-.brand h1{font-size:clamp(26px,3.6vw,44px);color:#f3d79a}
+.brand h2{font-size:clamp(22px,2.8vw,34px);color:#f3d79a}
 .brand p{margin:6px 0 0;color:var(--mute);font-size:14px}
 .nav{display:flex;gap:8px;flex-wrap:wrap;pointer-events:auto}
 .nav a{padding:9px 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);text-decoration:none;font-size:14px;background:rgba(20,14,22,.55);min-height:40px;display:inline-flex;align-items:center}
@@ -42,7 +73,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 .figs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .figs span{font-size:13px;padding:4px 10px;border-radius:999px;background:rgba(226,182,92,.14);color:#f3d79a;white-space:nowrap}
 .ctl{pointer-events:auto;display:flex;flex-direction:column;gap:10px}
-.row{display:flex;gap:8px;align-items:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);backdrop-filter:blur(10px)}
 .btn.primary{background:var(--gold);color:#1b1208;border-color:var(--gold);font-weight:600}
 .chips{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:2px;scrollbar-width:none}
@@ -58,8 +89,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
 <section id="explore" aria-label="Interactive 3D model">
   <div id="stage"></div>
   <div class="top">
-    <div class="brand"><h1>The District FSD</h1><p>Satiana Road, Faisalabad · concept masterplan, about 900 marla</p></div>
-    <nav class="nav" aria-label="Sections"><a href="#film">Film</a><a href="#renders">Renders</a><a href="#numbers">Numbers</a></nav>
+    <div class="brand"><h2>The 3D model</h2><p>Drawn to the plan's true dimensions · drag to look around</p></div>
+    <nav class="nav" aria-label="Sections"><a href="#home">Home</a><a href="#film">Film</a><a href="#renders">Renders</a></nav>
   </div>
   <div id="flycap"><h3></h3><p></p></div>
   <div class="dock">
@@ -69,12 +100,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offse
       <div class="row">
         <button class="btn" id="prev" aria-label="Previous stop">‹</button>
         <button class="btn" id="next" aria-label="Next stop">›</button>
+        <button class="btn" id="reset" title="Return to the current tour view">⟲ Reset view</button>
         <button class="btn primary" id="fly">Play fly-through</button>
         <span class="hint">Drag to orbit · right-drag to pan · scroll to zoom</span>
       </div>
     </div>
   </div>
-  <div id="veil"><div><b>The District FSD</b><span id="veil-msg">Building the district…</span></div></div>
+  <div id="veil"><div><b>The District FSD</b><span id="veil-msg">Loading the 3D model…</span></div></div>
 </section>
 
 <style>
@@ -166,12 +198,13 @@ const show = (i, move = true) => {
   $('c-k').textContent = `Stop ${cur + 1} of ${STOPS.length}`; $('c-t').textContent = s.t; $('c-d').textContent = s.d;
   $('c-f').innerHTML = s.f.map(x => `<span>${x}</span>`).join('');
   document.querySelectorAll('#chips button').forEach((b, j) => b.setAttribute('aria-current', j === cur));
-  document.querySelector(`#chips button[data-i="${cur}"]`).scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  { const c = $('chips'), b = c.querySelector(`button[data-i="${cur}"]`); c.scrollTo({ left: b.offsetLeft - c.offsetLeft - 8, behavior: 'smooth' }); }
   if (move && window.district) window.district.goTo(s.pos, s.look, 2.4);
 };
 show(0, false);
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.i); });
 $('prev').onclick = () => show(cur - 1); $('next').onclick = () => show(cur + 1);
+$('reset').onclick = () => { if (window.district) { window.district.stopFly(); show(cur); } };
 $('fly').onclick = () => { if (!window.district) return; window.district.flying() ? window.district.stopFly() : window.district.startFly(); };
 addEventListener('district-fly', e => { $('fly').textContent = e.detail.on ? 'Stop fly-through' : 'Play fly-through'; document.querySelector('.card').style.visibility = e.detail.on ? 'hidden' : 'visible'; if (!e.detail.on) $('flycap').style.opacity = 0; });
 addEventListener('district-caption', e => { const c = e.detail, fc = $('flycap'); if (!c) { fc.style.opacity = 0; return; } fc.querySelector('h3').textContent = c.t; fc.querySelector('p').textContent = c.s; fc.style.opacity = 1; });
@@ -184,6 +217,14 @@ $('gprev').onclick = () => step(-1); $('gnext').onclick = () => step(1);
 window.addEventListener('error', e => { const m = $('veil-msg'); if (m) m.textContent = '3D view could not start in this browser. The film and renders below still work.'; });
 }
 </script>
-<script type="module" src="app.js" onerror="var m=document.getElementById('veil-msg');if(m)m.textContent='3D view could not load. The film and renders below still work.'"></script>
+<script>
+{
+  let loaded = false;
+  const load3d = () => { if (loaded) return; loaded = true; import('./app.js').catch(() => { const m = document.getElementById('veil-msg'); if (m) m.textContent = '3D view could not load in this browser. The film and renders below still work.'; }); };
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { load3d(); io.disconnect(); } }, { rootMargin: '400px' });
+  io.observe(document.getElementById('explore'));
+  document.querySelectorAll('a[href="#explore"]').forEach(a => a.addEventListener('click', load3d));
+}
+</script>
 </body>
 </html>
